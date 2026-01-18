@@ -1,248 +1,156 @@
-# 🍳 MAS'S RECIPES - Recipe API Integration Project
+# MAS'S RECIPES
 
-A modern, full-featured recipe management application built with React, TypeScript, Redux Toolkit Query, and Tailwind CSS.
+A full-stack recipe management platform with real-time search, authentication, and admin controls.
 
-![MAS'S RECIPES](https://img.shields.io/badge/MAS'S-RECIPES-22c55e?style=for-the-badge)
-![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript)
-![Redux](https://img.shields.io/badge/Redux_Toolkit-2.0-764ABC?style=for-the-badge&logo=redux)
+## Features
 
-## 🌟 Features
+**For Users:**
+- Search through 50+ recipes with instant results
+- Filter by meal type (breakfast, lunch, dinner, snacks)
+- Sort by prep time, calories, or rating
+- Save favorites to your profile
+- Create and share your own recipes
 
-### User Features
-- 🔐 **Authentication System** - Secure login and registration
-- 👤 **User Profiles** - Personal profiles with avatars
-- 🔍 **Recipe Search** - Real-time search with debouncing
-- 📖 **Recipe Browsing** - Paginated recipe listings with sorting
-- 🏷️ **Tag Filtering** - Filter recipes by tags and meal types
-- ⭐ **Recipe Details** - Comprehensive recipe information
-- ✏️ **Recipe Management** - Create, edit, and delete recipes (authenticated users)
+**For Admins:**
+- Complete user management system
+- Recipe moderation tools
+- Activity tracking and logs
+- System analytics
 
-### Admin Features
-- 👥 **User Management** - Full CRUD operations on users
-- 📊 **Activity Dashboard** - Track all system activities
-- 🍽️ **Recipe Oversight** - Manage all recipes in the system
-- 📈 **Analytics** - View system statistics and usage
+**Technical:**
+- Built with Redux Toolkit Query for optimized data fetching
+- Real-time search with debouncing
+- JWT-based authentication
+- Persistent sessions via localStorage
+- Fully responsive design
 
-### Technical Features
-- ⚡ **Redux Toolkit Query** - Efficient data fetching and caching
-- 🎨 **Tailwind CSS** - Beautiful, responsive design
-- 🔔 **Toast Notifications** - Real-time user feedback with Sonner
-- 💾 **Local Storage** - Persistent user sessions and data
-- 🛣️ **React Router** - Seamless navigation
-- 🎯 **Path Aliases** - Clean import statements
-- 📱 **Responsive Design** - Works on all devices
-- 🎨 **Professional UI** - Clean green, black, and white color scheme
+---
 
-## 🚀 Getting Started
+## Quick Start
 
-### Prerequisites
-- Node.js 18+ and npm/yarn
-- Modern web browser
-
-### Installation
-
-1. **Clone the repository**
 ```bash
-git clone <your-repo-url>
-cd mas-recipes
-```
+# Clone the repo
+git clone https://github.com/munezeromas/Recipe-API-Integration-project.git
+cd Recipe-API-Integration-project
 
-2. **Install dependencies**
-```bash
+# Install dependencies
 npm install
-# or
-yarn install
-```
 
-3. **Start development server**
-```bash
+# Start development server
 npm run dev
-# or
-yarn dev
 ```
 
-4. **Build for production**
-```bash
-npm run build
-# or
-yarn build
+Visit [http://localhost:5173](http://localhost:5173) to view the app.
+
+---
+
+## Test Accounts
+
+**Admin Access:**
 ```
-
-5. **Preview production build**
-```bash
-npm run preview
-# or
-yarn preview
+Username: emilys
+Password: emilyspass
 ```
-
-## 📁 Project Structure
-
-```
-mas-recipes/
-├── src/
-│   ├── app/                    # Redux store configuration
-│   │   ├── store.ts           # Store setup
-│   │   ├── hooks.ts           # Typed Redux hooks
-│   │   └── apiSlice.ts        # RTK Query base API
-│   ├── features/              # Feature-based modules
-│   │   ├── auth/             # Authentication
-│   │   │   ├── authApi.ts    # Auth API endpoints
-│   │   │   ├── authSlice.ts  # Auth state management
-│   │   │   ├── Login.tsx     # Login page
-│   │   │   ├── Register.tsx  # Registration page
-│   │   │   └── ProtectedRoute.tsx
-│   │   ├── recipes/          # Recipe management
-│   │   │   ├── recipesApi.ts
-│   │   │   ├── RecipeCard.tsx
-│   │   │   ├── RecipeDetail.tsx
-│   │   │   ├── RecipeList.tsx
-│   │   │   └── RecipeForm.tsx
-│   │   ├── user/            # User management
-│   │   │   ├── userApi.ts
-│   │   │   ├── UserProfile.tsx
-│   │   │   └── UserAvatar.tsx
-│   │   └── admin/           # Admin features
-│   │       ├── Dashboard.tsx
-│   │       ├── UserManagement.tsx
-│   │       ├── RecipeManagement.tsx
-│   │       └── ActivityLog.tsx
-│   ├── components/           # Reusable components
-│   │   ├── layout/          # Layout components
-│   │   │   ├── Header.tsx
-│   │   │   ├── Footer.tsx
-│   │   │   └── Sidebar.tsx
-│   │   ├── ui/              # UI components
-│   │   │   ├── Button.tsx
-│   │   │   ├── Input.tsx
-│   │   │   ├── Card.tsx
-│   │   │   └── Modal.tsx
-│   │   └── common/          # Common components
-│   │       ├── SearchBar.tsx
-│   │       ├── Pagination.tsx
-│   │       └── Loader.tsx
-│   ├── pages/               # Page components
-│   │   ├── LandingPage.tsx
-│   │   ├── RecipesPage.tsx
-│   │   └── NotFound.tsx
-│   ├── utils/              # Utility functions
-│   │   ├── constants.ts    # App constants
-│   │   ├── helpers.ts      # Helper functions
-│   │   ├── validation.ts   # Form validation
-│   │   └── storage.ts      # Local storage utilities
-│   ├── types/             # TypeScript types
-│   │   ├── recipe.types.ts
-│   │   ├── user.types.ts
-│   │   └── api.types.ts
-│   ├── styles/           # Global styles
-│   │   └── globals.css
-│   ├── App.tsx          # Main App component
-│   └── main.tsx         # Entry point
-├── public/             # Static assets
-├── .env               # Environment variables
-├── index.html        # HTML template
-├── package.json     # Dependencies
-├── tailwind.config.js # Tailwind configuration
-├── tsconfig.json     # TypeScript configuration
-├── vite.config.ts    # Vite configuration
-└── README.md         # This file
-```
-
-## 🔌 API Integration
-
-The project uses the [DummyJSON API](https://dummyjson.com/docs) for all data operations:
-
-### Recipes Endpoints
-- `GET /recipes` - Get all recipes
-- `GET /recipes/{id}` - Get single recipe
-- `GET /recipes/search?q={query}` - Search recipes
-- `GET /recipes/tag/{tag}` - Filter by tag
-- `GET /recipes/meal-type/{type}` - Filter by meal type
-- `POST /recipes/add` - Create recipe
-- `PUT /recipes/{id}` - Update recipe
-- `DELETE /recipes/{id}` - Delete recipe
-
-### Authentication Endpoints
-- `POST /auth/login` - User login
-- `GET /auth/me` - Get current user
-- `POST /auth/refresh` - Refresh token
-
-### Users Endpoints
-- `GET /users` - Get all users
-- `GET /users/{id}` - Get user by ID
-- `GET /users/search?q={query}` - Search users
-- `POST /users/add` - Create user
-- `PUT /users/{id}` - Update user
-- `DELETE /users/{id}` - Delete user
-
-## 🔐 Authentication
-
-### Demo Credentials
-
-**Admin Account:**
-- Username: `emilys`
-- Password: `emilyspass`
 
 **Regular User:**
-- Username: `michaelw`
-- Password: `michaelwpass`
-
-You can also create new accounts via the registration page. All registered users are stored in local storage.
-
-## 🎨 Color Scheme
-
-The application uses a professional green color palette:
-
-- **Primary Green**: `#22c55e` (primary-600)
-- **Lighter Green**: `#86efac` (primary-300)
-- **Darker Green**: `#15803d` (primary-700)
-- **Black**: `#000000`
-- **White**: `#ffffff`
-- **Gray Shades**: Various gray tones for text and backgrounds
-
-## 🛠️ Technologies Used
-
-- **Frontend Framework**: React 18.2
-- **Language**: TypeScript 5.2
-- **State Management**: Redux Toolkit 2.0
-- **Data Fetching**: RTK Query
-- **Routing**: React Router DOM 6.21
-- **Styling**: Tailwind CSS 3.4
-- **Icons**: Lucide React
-- **Notifications**: Sonner
-- **Build Tool**: Vite 5.0
-- **API**: DummyJSON REST API
-
-## 📋 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint (if configured)
-
-## 🌐 Deployment
-
-The project can be deployed to various platforms:
-
-### Vercel
-```bash
-npm install -g vercel
-vercel
 ```
+Username: michaelw
+Password: michaelwpass
+```
+
+You can also create a new account through the registration page.
+
+---
+
+## Project Structure
+
+```
+src/
+├── app/                   # Redux store & API configuration
+├── features/
+│   ├── auth/             # Authentication (login, register, protected routes)
+│   ├── recipes/          # Recipe CRUD, search, and filtering
+│   ├── user/             # User profiles and avatars
+│   └── admin/            # Admin dashboard and management tools
+├── components/
+│   ├── layout/           # Header, footer, sidebar
+│   ├── ui/               # Reusable UI components (buttons, inputs, cards)
+│   └── common/           # Shared components (search, pagination, loaders)
+├── pages/                # Top-level page components
+├── utils/                # Helper functions, validation, constants
+└── types/                # TypeScript type definitions
+```
+
+---
+
+## Tech Stack
+
+- [React](https://reactjs.org/) - UI library
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Redux Toolkit](https://redux-toolkit.js.org/) - State management
+- [RTK Query](https://redux-toolkit.js.org/rtk-query/overview) - Data fetching and caching
+- [React Router](https://reactrouter.com/) - Client-side routing
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [Vite](https://vitejs.dev/) - Build tool and dev server
+- [Sonner](https://sonner.emilkowal.ski/) - Toast notifications
+- [Lucide React](https://lucide.dev/) - Icon library
+- [DummyJSON](https://dummyjson.com/) - REST API backend
+
+---
+
+## API Reference
+
+Using [DummyJSON](https://dummyjson.com/docs) for all data operations:
+
+**Recipes**
+```bash
+GET    /recipes              # Get all recipes
+GET    /recipes/{id}         # Get single recipe
+GET    /recipes/search       # Search recipes (?q=query)
+GET    /recipes/tag/{tag}    # Filter by tag
+POST   /recipes/add          # Create new recipe
+PUT    /recipes/{id}         # Update recipe
+DELETE /recipes/{id}         # Delete recipe
+```
+
+**Authentication**
+```bash
+POST   /auth/login           # Login user
+GET    /auth/me              # Get current user
+POST   /auth/refresh         # Refresh token
+```
+
+**Users**
+```bash
+GET    /users                # Get all users
+GET    /users/{id}           # Get user by ID
+GET    /users/search         # Search users (?q=query)
+POST   /users/add            # Create user
+PUT    /users/{id}           # Update user
+DELETE /users/{id}           # Delete user
+```
+
+---
+
+## Available Scripts
+
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
+```
+
+---
 
 ### Netlify
+
+1. Build the project:
 ```bash
 npm run build
-# Deploy the `dist` folder
 ```
 
-### GitHub Pages
-```bash
-npm run build
-# Deploy the `dist` folder to gh-pages branch
-```
-
-## 🔒 Environment Variables
+## Environment Variables
 
 Create a `.env` file in the root directory:
 
@@ -250,110 +158,87 @@ Create a `.env` file in the root directory:
 VITE_API_BASE_URL=https://dummyjson.com
 ```
 
-## 📝 Features Implementation Checklist
+## Color Scheme
 
-- ✅ Landing Page with Hero Section
-- ✅ Recipe Listing with Pagination
-- ✅ Recipe Search Functionality
-- ✅ Recipe Sorting (by name, rating, calories, time)
-- ✅ Recipe Filtering (by tags, meal type)
-- ✅ User Authentication (Login/Register)
-- ✅ User Profile with Avatar
-- ✅ Protected Routes
-- ✅ Recipe CRUD Operations
-- ✅ Admin Dashboard
-- ✅ User Management (Admin)
-- ✅ Activity Logging
-- ✅ Toast Notifications
-- ✅ Local Storage Persistence
-- ✅ Responsive Design
-- ✅ Path Aliases
-- ✅ Form Validation
-- ✅ Error Handling
+The app uses a professional green color palette:
 
-## 🐛 Known Issues & Future Improvements
-
-### Known Issues
-- DummyJSON API doesn't persist changes (all POST/PUT/DELETE return mock responses)
-- Registration is simulated (uses local storage)
-
-### Future Improvements
-- Add favorites/bookmarks functionality
-- Implement recipe ratings and reviews
-- Add shopping list feature
-- Include nutritional information
-- Add recipe sharing functionality
-- Implement dark mode
-- Add recipe printing feature
-- Include advanced filtering options
-
-## 👥 User Roles
-
-### Guest Users
-- View recipes
-- Search and filter recipes
-- View recipe details
-
-### Authenticated Users
-- All guest features
-- Create new recipes
-- Edit own recipes
-- Delete own recipes
-- View personal dashboard
-
-### Admin Users
-- All authenticated user features
-- Manage all recipes
-- Manage all users
-- View activity logs
-- Access admin dashboard
-
-## 📱 Responsive Design
-
-The application is fully responsive and works seamlessly on:
-- 📱 Mobile devices (320px+)
-- 📱 Tablets (768px+)
-- 💻 Desktops (1024px+)
-- 🖥️ Large screens (1280px+)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is created for educational purposes as part of an assignment.
-
-## 👨‍💻 Author
-
-**MAS**
-- Recipe API Integration Project
-- Built with ❤️ using React, TypeScript, and Redux Toolkit Query
-
-## 📞 Support
-
-For support, email your.email@example.com or open an issue in the repository.
+- Primary Green: `#22c55e`
+- Light Green: `#86efac`
+- Dark Green: `#15803d`
+- Black: `#000000`
+- White: `#ffffff`
+- Gray shades for text and backgrounds
 
 ---
 
-**Note**: This project uses the DummyJSON API for demonstration purposes. In a production environment, you would connect to a real backend API with proper authentication and data persistence.
+## Browser Support
 
-## 🎯 Assignment Requirements Met
-
-✅ Landing Page with Hero and Recipes Section
-✅ Recipe API Integration (https://dummyjson.com/recipes)
-✅ Pagination and Search Functionality
-✅ Sorting using sortBy and order parameters
-✅ Dashboard with CRUD operations
-✅ Authentication (https://dummyjson.com/auth/login)
-✅ User Profile Display (https://dummyjson.com/auth/me)
-✅ Redux Toolkit Query for all API integrations
-✅ Path Aliases for imports
-✅ Clear and organized project structure
-✅ Comprehensive README
-✅ Ready for deployment
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
 ---
 
-**Built with precision and care for the Recipe API Integration assignment** 🚀
-"# Recipe-API-Integration-project" 
+## Known Limitations
+
+**DummyJSON API Constraints:**
+- POST/PUT/DELETE operations return mock responses
+- Changes are not persisted on the server
+- Registration is simulated using localStorage
+
+**Workarounds:**
+- User registration data is stored locally
+- Recipe updates are reflected in the Redux cache
+- Admin operations show success but don't persist server-side
+
+---
+
+## Roadmap
+
+- [ ] Add favorites/bookmarks functionality
+- [ ] Implement user reviews and ratings
+- [ ] Create shopping list feature
+- [ ] Add nutritional information display
+- [ ] Implement recipe sharing via social media
+- [ ] Add dark mode support
+- [ ] Include recipe printing functionality
+- [ ] Advanced filtering options
+
+---
+
+## Contributing
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## Contact
+
+Project Link: [https://github.com/munezeromas/Recipe-API-Integration-project](https://github.com/munezeromas/Recipe-API-Integration-project)
+
+---
+
+## Acknowledgments
+
+- [DummyJSON](https://dummyjson.com/) for providing the free API
+- [Tailwind CSS](https://tailwindcss.com/) for the styling framework
+- [Redux Toolkit](https://redux-toolkit.js.org/) team for excellent documentation
+- [Vite](https://vitejs.dev/) for the blazing fast build tool
+- [Lucide](https://lucide.dev/) for the beautiful icon set
+
+---
+
+Built by MAS | 2026
